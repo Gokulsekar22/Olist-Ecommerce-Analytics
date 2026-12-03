@@ -1,3 +1,7 @@
+
+-- Top 10 Product Categories by Sales
+-- Analysis Period: January 2017 - August 2018
+
 SELECT
     CASE p.product_category_name_english
         WHEN 'health_beauty' THEN 'Health & Beauty'
@@ -10,16 +14,15 @@ SELECT
         WHEN 'cool_stuff' THEN 'Cool Stuff'
         WHEN 'housewares' THEN 'Housewares'
         WHEN 'auto' THEN 'Automotive'
-        ELSE COALESCE(INITCAP(REPLACE(p.product_category_name_english, '_', ' ')), 'Unknown')
+        ELSE COALESCE(
+            INITCAP(REPLACE(p.product_category_name_english, '_', ' ')),
+            'Unknown'
+        )
     END AS product_category,
 
     COUNT(*) AS items_sold,
-
     COUNT(DISTINCT i.order_id) AS total_orders,
-
-    ROUND(
-        SUM(i.item_sales_value), 2
-    ) AS product_sales
+    ROUND(SUM(i.item_sales_value), 2) AS product_sales
 
 FROM workspace.ecommerce.gold_fact_order_items i
 
@@ -32,20 +35,7 @@ INNER JOIN workspace.ecommerce.gold_fact_orders o
 WHERE o.order_purchase_timestamp >= '2017-01-01'
   AND o.order_purchase_timestamp < '2018-09-01'
 
-GROUP BY
-    CASE p.product_category_name_english
-        WHEN 'health_beauty' THEN 'Health & Beauty'
-        WHEN 'bed_bath_table' THEN 'Bed, Bath & Table'
-        WHEN 'computers_accessories' THEN 'Computers & Accessories'
-        WHEN 'watches_gifts' THEN 'Watches & Gifts'
-        WHEN 'sports_leisure' THEN 'Sports & Leisure'
-        WHEN 'furniture_decor' THEN 'Furniture & Decor'
-        WHEN 'garden_tools' THEN 'Garden Tools'
-        WHEN 'cool_stuff' THEN 'Cool Stuff'
-        WHEN 'housewares' THEN 'Housewares'
-        WHEN 'auto' THEN 'Automotive'
-        ELSE COALESCE(INITCAP(REPLACE(p.product_category_name_english, '_', ' ')), 'Unknown')
-    END
+GROUP BY 1
 
 ORDER BY product_sales DESC
 
