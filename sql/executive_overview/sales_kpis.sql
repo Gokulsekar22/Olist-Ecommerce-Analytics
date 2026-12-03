@@ -1,3 +1,6 @@
+-- Sales KPIs
+-- Analysis Period: Jan 2017 - Aug 2018
+
 SELECT
     ROUND(SUM(item_sales_value), 2)
         AS total_product_sales,
