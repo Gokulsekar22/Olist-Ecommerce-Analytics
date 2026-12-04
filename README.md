@@ -134,7 +134,7 @@ Four interactive dashboards were developed using Databricks AI/BI Dashboards.
 
 ![Delivery and Operations](dashboards/delivery_operations_1.png)
 
-![Delivery and Operations - Additional View](dashboards/delivery_operations%202.png)
+![Delivery and Operations - Additional View](dashboards/delivery_operations_2.png)
 
 ### 4. Payments & Data Quality
 
